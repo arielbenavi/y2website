@@ -1,6 +1,6 @@
-# Y2K E-commerce Website
+# Y2K Store UI Mock-up
 
-A nostalgic Windows 2000-inspired e-commerce platform built with modern web technologies.
+A nostalgic Windows 2000-inspired UI design project: a mock clothing store built with modern web technologies. Not a real store.
 
 ## 🖥️ Live Demo
 [shop.pudabeats.com](https://shop.pudabeats.com)
@@ -28,10 +28,10 @@ A nostalgic Windows 2000-inspired e-commerce platform built with modern web tech
 - **Asset Management:** Organized file structure for images, icons, and fonts
 - **SEO Optimization:** Custom meta tags for social media link previews
 
-### E-commerce Functionality
+### Store UI
 - **Product Catalog:** Dynamic product listings with grid layouts
 - **Category Navigation:** Organized product categories (T-Shirts, Hoodies)
-- **External Integration:** Direct Instagram DM integration for order processing
+- **External Integration:** Add to Cart button links to Instagram DM
 - **Information Pages:** Disclaimer and FAQ sections with image-based content
 
 ## 🏗️ Project Structure
@@ -40,8 +40,8 @@ A nostalgic Windows 2000-inspired e-commerce platform built with modern web tech
 src/
 ├── pages/
 │   ├── Desktop.jsx          # Main landing page with desktop icons
-│   ├── Hoodies.jsx          # Hoodies product category
-│   ├── Tshirts.jsx          # T-shirts product category
+│   ├── Category.jsx         # Hoodies and T-shirts menus
+│   ├── Product.jsx          # Product page: front, back, colors, size guide
 │   ├── Warning.jsx          # Disclaimer page
 │   └── FAQ.jsx              # Size guide page
 ├── App.jsx                  # Main routing component
