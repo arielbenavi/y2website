@@ -17,13 +17,16 @@ export default function Category({ category, title }) {
               style={{ textDecoration: "none", color: "black" }}
             >
               <img
-                src={p.front}
+                src={p.colors[0].front}
                 alt={`${p.name} front`}
                 loading="lazy"
                 className="w-full h-40 aspect-square object-cover border border-black mb-2"
               />
               <p className="font-bold">{p.name}</p>
               <p>{p.price}</p>
+              {p.colors.length > 1 && (
+                <p>{p.colors.map((c) => c.name).join(" / ")}</p>
+              )}
             </Link>
             <AddToCart />
           </div>

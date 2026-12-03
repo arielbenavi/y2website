@@ -1,14 +1,18 @@
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import Window from "../components/Window";
 import AddToCart from "../components/AddToCart";
-import { findProduct } from "../data/products";
+import SizeChart from "../components/SizeChart";
+import { findProduct, redirects } from "../data/products";
 
 export default function Product() {
   const { slug } = useParams();
+  const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const p = findProduct(slug);
 
-  if (!p) return <Navigate to="/" replace />;
+  if (!p) return <Navigate to={redirects[slug] ?? "/"} replace />;
+
+  const selected = p.colors.find((c) => c.id === params.get("color")) ?? p.colors[0];
 
   return (
     <Window title={p.name} onClose={() => navigate(`/${p.category}`)}>
@@ -23,10 +27,11 @@ export default function Product() {
         >
           {["front", "back"].map((side) => (
             <figure key={side} style={{ margin: 0 }}>
-              <a href={p[side]} style={{ color: "black" }} target="_blank" rel="noopener noreferrer">
+              <a href={selected[side]} style={{ color: "black" }} target="_blank" rel="noopener noreferrer">
                 <img
-                  src={p[side]}
-                  alt={`${p.name} ${side}`}
+                  key={selected[side]}
+                  src={selected[side]}
+                  alt={`${p.name} ${selected.name} ${side}`}
                   className="w-full aspect-square object-contain border border-black block"
                 />
               </a>
@@ -39,12 +44,35 @@ export default function Product() {
 
         <p style={{ fontWeight: "bold", margin: "16px 0 4px" }}>{p.name}</p>
         <p style={{ margin: "0 0 8px" }}>{p.price}</p>
-        <div className="flex items-baseline" style={{ gap: 16 }}>
-          <AddToCart />
-          <Link to="/faq" style={{ color: "black" }}>
-            Size guide
-          </Link>
-        </div>
+
+        {p.colors.length > 1 && (
+          <div style={{ margin: "0 0 12px" }}>
+            <p style={{ margin: "0 0 6px" }}>Color: {selected.name}</p>
+            <div className="flex" style={{ gap: 10 }}>
+              {p.colors.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-label={c.name}
+                  aria-pressed={c === selected}
+                  onClick={() => setParams({ color: c.id }, { replace: true })}
+                  className="cursor-pointer"
+                  style={{
+                    width: 40,
+                    height: 40,
+                    padding: 0,
+                    background: c.hex,
+                    border: "1px solid black",
+                    boxShadow: c === selected ? "0 0 0 2px white, 0 0 0 5px #000080" : "none",
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        <AddToCart />
+        <SizeChart blank={p.blank} />
       </div>
     </Window>
   );
