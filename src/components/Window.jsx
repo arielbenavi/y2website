@@ -1,3 +1,5 @@
+import { disclaimer } from "../data/disclaimer";
+
 export default function Window({ title, onClose, children }) {
   return (
     <div
@@ -18,6 +20,19 @@ export default function Window({ title, onClose, children }) {
         </div>
 
         {children}
+
+        {/* Status bar */}
+        <div
+          style={{
+            padding: "4px 8px",
+            background: "#c0c0c0",
+            color: "black",
+            borderTop: "1px solid black",
+            fontSize: 13,
+          }}
+        >
+          {disclaimer}
+        </div>
       </div>
     </div>
   );
