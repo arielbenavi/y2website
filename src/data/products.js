@@ -14,6 +14,7 @@ const product = (slug, category, name, price, fileBase) => ({
 export const products = [
   // HOODIES
   product("lions-den", "hoodies", "LIONS DEN", "$60", "lions-den"),
+  product("columbia-crewneck", "hoodies", "COLUMBIA CREWNECK", "$50", "columbia-crewneck"),
   product("puda-keter", "hoodies", "PUDA | KETER", "$60", "puda-keter"),
   product("elite-b-side", "hoodies", "ELITE, B SIDE", "$60", "elite-b-side"),
   product("top-dogs-heavyweight-460", "hoodies", "TOP DOGS Heavyweight 460", "$60", "top-dogs-heavyweight-460"),
