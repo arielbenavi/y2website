@@ -62,6 +62,7 @@ export default function Product() {
                     height: 40,
                     padding: 0,
                     background: c.hex,
+                    borderRadius: "50%",
                     border: "1px solid black",
                     boxShadow: c === selected ? "0 0 0 2px white, 0 0 0 5px #000080" : "none",
                   }}

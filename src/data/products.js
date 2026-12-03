@@ -29,7 +29,6 @@ export const products = [
     color("Black", "rgb(38,38,42)", "top-dogs-heavyweight-460"),
     color("Charcoal", "rgb(57,57,57)", "top-dogs-heavyweight-460-charcoal"),
   ]),
-  product("top-dogs-lighter", "hoodies", "TOP DOGS (lighter)", "$60", "R00286", "top-dogs-lighter"),
   product("elite-2", "hoodies", "ELITE 2.0", "$60", "R00286", "ELITE2"),
   product("raful-boyz", "hoodies", "RAFUL BOYZ", "$65", "R00286", "RAFUL_BOYZ"),
   product("top-dogs", "hoodies", "TOP DOGS", "$55", "R00286", "TOP_DOGS"),
@@ -64,7 +63,6 @@ export const products = [
   product("micky", "tshirts", "MICKY", "$35", "R00131", "T MICKY"),
   product("msfit", "tshirts", "MSFIT", "$35", "R00131", "T MSFIT 2.0"),
   product("lag-baomer", "tshirts", "LAG BAOMER", "$35", "RU0042", "T LAG BAOMER"),
-  product("falafel", "tshirts", "FALAFEL", "$35", "R00131", "T FALAFEL"),
   product("shawarma", "tshirts", "SHAWARMA", "$35", "R00227", "T SHAWARMA"),
 ];
 
@@ -74,6 +72,8 @@ export const redirects = {
   "kaplan-tee-190-black": "/product/begin-kaplan-tee?color=black",
   "narkomanit-305": "/product/narkomanit?color=black",
   "shawarma-shabazi": "/product/shawarma",
+  "top-dogs-lighter": "/product/top-dogs",
+  falafel: "/product/falafel-dvora",
 };
 
 export const productsIn = (category) =>
